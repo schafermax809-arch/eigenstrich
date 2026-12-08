@@ -4,22 +4,30 @@ Eine Website für deine eigene Druckschrift: Schreibvorlage herunterladen, mit d
 
 ## Erste Version
 
-- A4-Vorlage mit 94 Zeichen und drei bis sechs handgeschriebenen Varianten pro Zeichen, sieben Seiten.
+- Vorlage im Format Goodnotes Standard mit 94 Zeichen und drei bis sechs Varianten pro Zeichen, acht Seiten im Hochformat oder neun im Querformat.
+- Hellgraue Musterbuchstaben in jedem Schreibfeld, die beim Import ausgeschlossen werden. Die Vorgabegröße ist auf 24 Punkt kalibriert; schreibe mit deinem gewohnten Stift und in deiner normalen Größe.
 - Einseitige Testvorlage mit a, e, n und m, jeweils sechs Varianten.
 - Verarbeitung ausgefüllter PDF-Dateien direkt im Browser; keine Dateiübertragung an einen Server.
 - Erkennung der Vorlagenseite auch nach einem flachen PDF-Export über eine visuelle Seitenmarkierung.
-- Vektorisierung der dunklen Stiftstriche mit Innenkonturen, Punkten und Unterlängen.
+- Höher aufgelöster Import mit quadratischen Bézierkurven statt pixelweisen Kanten. Innenkonturen, Punkte und Unterlängen bleiben erhalten.
+- Strichstärke zwischen „feiner“ und „kräftiger“ einstellen; die veränderten Konturen werden auch in die Schriftdatei exportiert. Die Originaldaten bleiben im Projekt erhalten.
 - Varianten einzeln aktivieren, Zeichengröße und Grundlinienposition bearbeiten.
 - Echte Schriftvorschau, verstellbare Lebendigkeit und Abstände, OTF-Export mit kontextabhängigen Varianten (`calt`).
 - Lokales Speichern in IndexedDB sowie Projektdateien für Sicherung und Gerätewechsel.
 
 ## In Goodnotes verwenden
 
-1. Zunächst die kurze Testvorlage herunterladen und in Goodnotes importieren.
+1. Das Format deines Notizbuchs auswählen, die kurze Testvorlage herunterladen und in Goodnotes als PDF importieren.
 2. Mit einem schwarzen, deckenden Stift innerhalb der Felder schreiben. Die untere Hilfslinie ist die Grundlinie. Felder müssen nicht vollständig ausgefüllt werden.
 3. Als PDF in Originalgröße exportieren, ohne Zuschneiden oder Drehen, und im Studio hochladen.
 4. Buchstaben prüfen, OTF herunterladen und auf dem iPad etwa über iFont installieren.
 5. In einem Goodnotes-Textfeld die Schrift auswählen und „anna mamma eeee“ tippen.
+
+## Update 0.2
+
+Für die beste Qualität eine schon ausgefüllte PDF erneut hochladen: sie wird mit höherer Auflösung und Kurvenkonturen neu eingelesen. Alte A4-Vorlagen und Projektdateien bleiben lesbar. Ein altes Projekt kann geglättet werden, verlorene Bilddetails lassen sich daraus aber nicht rekonstruieren. Für die passende Schreibgröße die neue Goodnotes-Vorlage verwenden. Wenn auf dem iPad bereits eine frühere Schrift desselben Namens installiert ist, diese vor der Neuinstallation entfernen oder beim Export einen neuen Namen vergeben.
+
+Goodnotes Standard ist als PDF mit 455,04 × 588,45 Punkt im Hochformat bzw. 650,88 × 406,8 Punkt im Querformat hinterlegt. Quellen: [Formatübersicht](https://www.kerenor.jp/goodnotes5-templates-dimentions/), [Goodnotes zum Import passender PDF-Seitengrößen](https://support.goodnotes.com/hc/en-us/articles/7353728093199-Import-and-manage-custom-notebook-templates).
 
 **Die automatische Verwendung der Varianten in Goodnotes ist noch nicht auf einem echten iPad bestätigt.** Die Datei enthält ein GSUB-`calt`-Feature; ob eine App dieses Feature anwendet, entscheidet deren Textdarstellung. Die Browser-Vorschau verwendet dieselbe erzeugte Schriftdatei. Die Varianten folgen einem kontextabhängigen Zyklus; es handelt sich nicht um echten Zufall. Fehlende Zeichen werden nicht durch fremde Schriftzeichen in der exportierten Datei ergänzt. Unregelmäßigkeit ist in den Konturen gespeichert und bleibt auch ohne `calt` sichtbar, wiederholte Zeichen wechseln dann jedoch nicht automatisch.
 
@@ -51,6 +59,7 @@ In **Settings → Pages → Build and deployment → Source** „GitHub Actions�
 
 - `dist/app.js`: Oberfläche, Projektzustand, PDF-Import und Vorschau
 - `dist/core.js`: Vorlagengeometrie und Konturverfolgung
+- `dist/tracing.js`: Kurvenkonturen, Originalmasken und Strichstärke
 - `dist/template.js`: PDF-Vorlage und Seitenmarkierung
 - `dist/font.js`: OTF-Export und OpenType-Varianten
 - `dist/vendor/`: fest versionierte Browser-Bibliotheken und Beispielschrift
