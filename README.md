@@ -7,6 +7,7 @@ Eine Website für deine eigene Druckschrift: Schreibvorlage herunterladen, mit d
 - Vorlage im Format Goodnotes Standard mit 94 Zeichen und drei bis sechs Varianten pro Zeichen, acht Seiten im Hochformat oder neun im Querformat.
 - Hellgraue Musterbuchstaben in jedem Schreibfeld, die beim Import ausgeschlossen werden. Die Vorgabegröße ist auf 24 Punkt kalibriert; schreibe mit deinem gewohnten Stift und in deiner normalen Größe.
 - Einseitige Testvorlage mit a, e, n und m, jeweils sechs Varianten.
+- Optionales Spanisch-Zusatzpaket: Á É Í Ó Ú Ü Ñ, á é í ó ú ü ñ sowie ¿ und ¡, jeweils sechs Varianten auf drei Seiten. Eigene Vorlage und Filter „Español“; die normale 94-Zeichen-Vorlage bleibt unverändert.
 - Verarbeitung ausgefüllter PDF-Dateien direkt im Browser; keine Dateiübertragung an einen Server.
 - Erkennung der Vorlagenseite auch nach einem flachen PDF-Export über eine visuelle Seitenmarkierung.
 - Höher aufgelöster Import mit quadratischen Bézierkurven statt pixelweisen Kanten. Innenkonturen, Punkte und Unterlängen bleiben erhalten.
@@ -26,6 +27,10 @@ Eine Website für deine eigene Druckschrift: Schreibvorlage herunterladen, mit d
 ## Update 0.2
 
 Für die beste Qualität eine schon ausgefüllte PDF erneut hochladen: sie wird mit höherer Auflösung und Kurvenkonturen neu eingelesen. Alte A4-Vorlagen und Projektdateien bleiben lesbar. Ein altes Projekt kann geglättet werden, verlorene Bilddetails lassen sich daraus aber nicht rekonstruieren. Für die passende Schreibgröße die neue Goodnotes-Vorlage verwenden. Wenn auf dem iPad bereits eine frühere Schrift desselben Namens installiert ist, diese vor der Neuinstallation entfernen oder beim Export einen neuen Namen vergeben.
+
+## Spanisch ergänzen (0.3)
+
+Unter „Vorlage erstellen“ das „Spanisch · Zusatzpaket“ auswählen, herunterladen und in Goodnotes ausfüllen. Die ausgefüllte PDF zum bestehenden Projekt hochladen und danach die OTF erneut exportieren. Neue Zeichen ergänzen die Schrift; andere vorhandene Zeichen bleiben erhalten. Für Ü und ü werden bereits vorhandene Varianten derselben Feldnummer aktualisiert. Der Filter „Español“ zeigt alle 16 Zeichen des Pakets. Spanische Zeichen bleiben beim Sichern und Öffnen von Projekten erhalten; ältere Projektdateien und Vorlagen sind weiterhin kompatibel.
 
 Goodnotes Standard ist als PDF mit 455,04 × 588,45 Punkt im Hochformat bzw. 650,88 × 406,8 Punkt im Querformat hinterlegt. Quellen: [Formatübersicht](https://www.kerenor.jp/goodnotes5-templates-dimentions/), [Goodnotes zum Import passender PDF-Seitengrößen](https://support.goodnotes.com/hc/en-us/articles/7353728093199-Import-and-manage-custom-notebook-templates).
 
